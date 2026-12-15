@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 
 type Spot = 'aero' | 'frunk' | 'engine';
 const base = import.meta.env.BASE_URL;
@@ -39,7 +39,6 @@ export default function App() {
   const [paint,setPaint] = useState(0);
   const [brake,setBrake] = useState(0);
   const [videoMissing,setVideoMissing] = useState(false);
-  const [videoKey,setVideoKey] = useState(0);
   const timer = useRef<number|undefined>(undefined);
   const video = useRef<HTMLVideoElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -69,7 +68,7 @@ export default function App() {
   const enter = (id:Spot) => {
     window.clearTimeout(timer.current);
     timer.current=window.setTimeout(()=>{
-      setActive(id);setVideoMissing(false);setVideoKey(k=>k+1);
+      setActive(id);setVideoMissing(false);
       play(clips[id]);
     },110);
   };
@@ -125,7 +124,7 @@ export default function App() {
     </section>
 
     <section className="controls" id="configure" aria-label="车辆颜色配置">
-      <div className="group"><span className="group-name">Body</span><div className="swatches">{body.map((c,i)=><button key={c.name} className={'swatch '+(paint===i?'selected':'')} style={{'--swatch':c.color} as React.CSSProperties} aria-label={c.name} aria-pressed={paint===i} onMouseEnter={()=>changePaint(i)} onFocus={()=>changePaint(i)} onClick={()=>changePaint(i)}><i/></button>)}</div></div>
+      <div className="group"><span className="group-name">Body</span><div className="swatches">{body.map((c,i)=><button key={c.name} className={'swatch '+(paint===i?'selected':'')} style={{'--swatch':c.color} as CSSProperties} aria-label={c.name} aria-pressed={paint===i} onMouseEnter={()=>changePaint(i)} onFocus={()=>changePaint(i)} onClick={()=>changePaint(i)}><i/></button>)}</div></div>
       <span className="divider"/>
       <div className="group"><span className="group-name">Calipers</span><div className="swatches">{calipers.map((c,i)=><button key={c.name} className={'swatch '+(brake===i?'selected':'')} style={{'--swatch':c.color} as React.CSSProperties} aria-label={c.name} aria-pressed={brake===i} onMouseEnter={()=>changeBrake(i)} onFocus={()=>changeBrake(i)} onClick={()=>changeBrake(i)}><i/></button>)}</div></div>
       <div className="color-name"><strong>{body[paint].name}</strong><span>Body and calipers are separate renders. Latest choice shown.</span></div>
