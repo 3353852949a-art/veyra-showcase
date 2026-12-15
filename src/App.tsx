@@ -10,7 +10,7 @@ const spots: { id: Spot; label: string; x: number; y: number; category: string; 
   { id:'engine', label:'Mid-engine V8', x:76, y:68, category:'Powertrain', title:'Mid-mounted engine', intro:'Torque starts at the rear axle.', items:['Twin-turbo V8','Dry sump','Centre exhaust'], number:'03 / 03' },
 ];
 const body = [
-  { name:'Rosso Corsa', color:'#d7192d', file:'car-red.webp', cls:'paint-red' },
+  { name:'Rosso Corsa', color:'#d7192d', file:'car-red.svg', cls:'paint-red' },
   { name:'Giallo Modena', color:'#e5b51c', file:'paint-yellow.png', cls:'paint-yellow' },
   { name:'Bianco Avus', color:'#e9e9e7', file:'paint-white.png', cls:'paint-white' },
   { name:'Argento', color:'#aeb1b5', file:'paint-silver.png', cls:'paint-silver' },
@@ -108,7 +108,7 @@ export default function App() {
       <div className="visual">
         <div className="frame">
           <span className="kicker">V8 VELOCITA</span>
-          <img className={'car '+body[paint].cls} src={asset('car-red.webp')} alt="红色 VEYRA V8 中置发动机跑车"/>
+          <img className={'car '+body[paint].cls} src={asset('car-red.svg')} alt="红色 VEYRA V8 中置发动机跑车"/>
           <div className={'brake-detail '+calipers[brake].cls} aria-hidden="true"><i/><i/></div>
           <canvas ref={canvas} className="canvas" aria-hidden="true"/>
           <video ref={video} className="video" muted playsInline preload="none" aria-hidden="true"/>
